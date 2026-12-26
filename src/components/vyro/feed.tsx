@@ -311,7 +311,7 @@ export function Feed({
             </section>
           ) : null}
         </div>
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-end justify-between px-2 pt-3 text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.65)]">
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-end justify-between px-2 pt-[calc(0.75rem+env(safe-area-inset-top))] text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.65)]">
           <Link to="/live" className="pointer-events-auto grid h-11 w-11 place-items-center" aria-label="Live">
             <span className="rounded-md border border-white/80 px-1 text-[10px] font-black leading-4">LIVE</span>
           </Link>
