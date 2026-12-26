@@ -1,0 +1,41 @@
+workflows:
+  vyrotok-ios-unsigned:
+    name: VyroTok - Unsigned iOS IPA
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      vars:
+        CAPACITOR_SERVER_URL: "https://vyrotok.vercel.app"
+        XCODE_PROJECT: "ios/App/App.xcodeproj"
+        XCODE_SCHEME: "App"
+      node: 22
+    scripts:
+      - name: Install Node dependencies
+        script: |
+          npm ci
+      - name: Install Capacitor iOS tooling
+        script: |
+          npm install --no-save @capacitor/core @capacitor/ios @capacitor/cli
+      - name: Generate and sync native iOS project
+        script: |
+          npx cap add ios
+          npx cap sync ios
+      - name: Build unsigned iOS archive
+        script: |
+          xcodebuild -project "$XCODE_PROJECT" \
+            -scheme "$XCODE_SCHEME" \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$CM_BUILD_DIR/VyroTok.xcarchive" \
+            archive \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+      - name: Package unsigned IPA
+        script: |
+          mkdir -p "$CM_BUILD_DIR/ipa/Payload"
+          cp -R "$CM_BUILD_DIR/VyroTok.xcarchive/Products/Applications/App.app" "$CM_BUILD_DIR/ipa/Payload/VyroTok.app"
+          cd "$CM_BUILD_DIR/ipa"
+          /usr/bin/zip -qry "$CM_BUILD_DIR/VyroTok-unsigned.ipa" Payload
+    artifacts:
+      - $CM_BUILD_DIR/VyroTok-unsigned.ipa
