@@ -1,7 +1,12 @@
-name: Build VyroTok iOS IPA
+name: Build VyroTok unsigned iOS IPA
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/ios-ipa.yml"
+      - "capacitor.config.ts"
 
 jobs:
   build-ios:
@@ -16,56 +21,33 @@ jobs:
         run: npm ci
       - name: Install Capacitor tooling
         run: npm install --no-save @capacitor/core @capacitor/ios @capacitor/cli
-      - name: Validate deployed app URL
-        env:
-          CAPACITOR_SERVER_URL: ${{ secrets.CAPACITOR_SERVER_URL }}
-        run: |
-          test -n "$CAPACITOR_SERVER_URL"
-          case "$CAPACITOR_SERVER_URL" in https://*) ;; *) echo "CAPACITOR_SERVER_URL must use HTTPS"; exit 1 ;; esac
       - name: Add and sync iOS project
+        env:
+          CAPACITOR_SERVER_URL: https://vyrotok.vercel.app
         run: |
           npx cap add ios
           npx cap sync ios
-        env:
-          CAPACITOR_SERVER_URL: ${{ secrets.CAPACITOR_SERVER_URL }}
-      - name: Import Apple signing certificate
-        uses: apple-actions/import-codesign-certs@v3
-        with:
-          p12-file-base64: ${{ secrets.IOS_CERTIFICATE_P12_BASE64 }}
-          p12-password: ${{ secrets.IOS_CERTIFICATE_PASSWORD }}
-      - name: Install provisioning profile
-        env:
-          PROFILE_BASE64: ${{ secrets.IOS_PROVISIONING_PROFILE_BASE64 }}
+      - name: Build unsigned iOS archive
         run: |
-          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
-          PROFILE_PATH="$RUNNER_TEMP/vyrotok.mobileprovision"
-          echo "$PROFILE_BASE64" | base64 --decode > "$PROFILE_PATH"
-          security cms -D -i "$PROFILE_PATH" > "$RUNNER_TEMP/profile.plist"
-          PROFILE_UUID=$(/usr/libexec/PlistBuddy -c 'Print UUID' "$RUNNER_TEMP/profile.plist")
-          cp "$PROFILE_PATH" "$HOME/Library/MobileDevice/Provisioning Profiles/$PROFILE_UUID.mobileprovision"
-      - name: Archive and export signed IPA
-        env:
-          TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
-          PROFILE_NAME: ${{ secrets.IOS_PROVISIONING_PROFILE_NAME }}
+          xcodebuild -project ios/App/App.xcodeproj \
+            -scheme App \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/VyroTok.xcarchive" \
+            archive \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+      - name: Package unsigned IPA
         run: |
-          test -n "$TEAM_ID"
-          test -n "$PROFILE_NAME"
-          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/VyroTok.xcarchive" archive CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM="$TEAM_ID" PROVISIONING_PROFILE_SPECIFIER="$PROFILE_NAME"
-          cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
-          <?xml version="1.0" encoding="UTF-8"?>
-          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-          <plist version="1.0"><dict>
-          <key>method</key><string>ad-hoc</string>
-          <key>signingStyle</key><string>manual</string>
-          <key>teamID</key><string>$TEAM_ID</string>
-          <key>provisioningProfiles</key><dict><key>com.vyrotok.app</key><string>$PROFILE_NAME</string></dict>
-          </dict></plist>
-          PLIST
-          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/VyroTok.xcarchive" -exportPath "$RUNNER_TEMP/export" -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist"
-      - name: Upload IPA artifact
+          mkdir -p "$RUNNER_TEMP/ipa/Payload"
+          cp -R "$RUNNER_TEMP/VyroTok.xcarchive/Products/Applications/App.app" "$RUNNER_TEMP/ipa/Payload/VyroTok.app"
+          cd "$RUNNER_TEMP/ipa"
+          /usr/bin/zip -qry "$RUNNER_TEMP/VyroTok-unsigned.ipa" Payload
+      - name: Upload unsigned IPA artifact
         uses: actions/upload-artifact@v4
         with:
-          name: VyroTok-iOS-IPA
-          path: ${{ runner.temp }}/export/*.ipa
+          name: VyroTok-unsigned-iOS-IPA
+          path: ${{ runner.temp }}/VyroTok-unsigned.ipa
           if-no-files-found: error
           retention-days: 14
