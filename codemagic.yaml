@@ -15,7 +15,7 @@ workflows:
           npm install --no-audit --no-fund
       - name: Install Capacitor iOS tooling
         script: |
-          npm install --no-save --no-audit --no-fund @capacitor/core @capacitor/ios @capacitor/cli
+          npm install --no-save --no-audit --no-fund @capacitor/core@8.7.2 @capacitor/ios@8.7.2 @capacitor/cli@8.7.2
       - name: Generate and sync native iOS project
         script: |
           npx cap add ios
