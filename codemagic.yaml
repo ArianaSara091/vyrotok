@@ -12,10 +12,10 @@ workflows:
     scripts:
       - name: Install Node dependencies
         script: |
-          npm ci
+          npm install --no-audit --no-fund
       - name: Install Capacitor iOS tooling
         script: |
-          npm install --no-save @capacitor/core @capacitor/ios @capacitor/cli
+          npm install --no-save --no-audit --no-fund @capacitor/core @capacitor/ios @capacitor/cli
       - name: Generate and sync native iOS project
         script: |
           npx cap add ios
