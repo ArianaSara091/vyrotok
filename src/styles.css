@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0c0d10;
+  --color-surface: #16181d;
+  --color-elevated: #21242c;
+  --color-line: #2c3038;
+  --color-fg: #f4f0e6;
+  --color-muted: #9c978d;
+  --color-accent: #e4ff4d;
+  --color-accent-ink: #15180a;
+  --color-danger: #ff5a45;
+  --color-paper: #0c0d10;
+  --color-paper-card: #12141a;
+  --color-ink: #f4f0e6;
+  --color-ink-soft: #9c978d;
+  --color-chip: #21242c;
+  --color-pop: #ff2d55;
+  --color-mint: #161c1b;
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Figtree", ui-sans-serif, sans-serif;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.9rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.6rem;
+}
+
+@layer base {
+  html,
+  body {
+    background: var(--color-bg);
+    color: var(--color-fg);
+    color-scheme: dark;
+    font-family: var(--font-sans);
+    min-height: 100%;
+  }
+  body {
+    overflow-x: hidden;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled),
+  a {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+  input[type="range"] {
+    accent-color: var(--color-accent);
+  }
+}
+
+.stage {
+  height: calc(100dvh - 4rem);
+}
+.stage-full {
+  height: 100dvh;
+}
+
+@keyframes vyro-drift {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+.banner-drift {
+  animation: vyro-drift 16s ease-in-out infinite alternate;
+}
+@keyframes vyro-pop {
+  from { transform: scale(1.4); }
+  to { transform: scale(1); }
+}
+.count-pop {
+  animation: vyro-pop 0.35s ease;
+}
+@media (min-width: 64rem) {
+  .stage {
+    height: 100dvh;
+  }
+}
+
+.preview-frame {
+  max-height: 70dvh;
+}
+
+.ratio-clip {
+  aspect-ratio: 9 / 16;
+}
+
+.player-scroll {
+  isolation: isolate;
+  overscroll-behavior: contain;
+}
+.player-scroll > article,
+.player-scroll > section {
+  height: 100%;
+  min-height: 100%;
+}
+.player-scroll video,
+.player-scroll img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.scrim {
+  background: linear-gradient(
+    to top,
+    color-mix(in oklab, var(--color-bg) 92%, transparent) 0%,
+    color-mix(in oklab, var(--color-bg) 35%, transparent) 38%,
+    transparent 62%
+  );
+}
+
+.banner-fallback {
+  background-color: var(--color-elevated);
+  background-image: linear-gradient(
+    128deg,
+    transparent 0 42%,
+    color-mix(in oklab, var(--color-accent) 78%, transparent) 42% 48%,
+    transparent 48% 100%
+  );
+}
+
+@keyframes vyro-pop {
+  0% {
+    transform: scale(0.55);
+    opacity: 0;
+  }
+  30% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+.pop-heart {
+  animation: vyro-pop 700ms ease-out forwards;
+}
+@keyframes vyro-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.disc-spin {
+  animation: vyro-spin 8s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .disc-spin {
+    animation: none;
+  }
+}
