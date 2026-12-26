@@ -15,12 +15,44 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - name: Download IPA from Codemagic
+      - name: Create temporary public Codemagic download URL
+        id: artifact
+        env:
+          CODEMAGIC_API_TOKEN: ${{ secrets.CODEMAGIC_API_TOKEN }}
         run: |
-          curl --fail --location --retry 3 \
-            "https://api.codemagic.io/artifacts/bb4b59a9-d532-4794-b83f-71ccd8eb637b/f7d44ca1-ae3d-4527-8eaa-5e9205a01c88/VyroTok-unsigned.ipa" \
+          set -euo pipefail
+          if [ -z "${CODEMAGIC_API_TOKEN:-}" ]; then
+            echo "::error::Missing GitHub Actions secret CODEMAGIC_API_TOKEN."
+            exit 1
+          fi
+
+          ARTIFACT_URL="https://api.codemagic.io/artifacts/bb4b59a9-d532-4794-b83f-71ccd8eb637b/f7d44ca1-ae3d-4527-8eaa-5e9205a01c88/VyroTok-unsigned.ipa"
+          EXPIRES_AT=$(date -u -d "+1 hour" +%s)
+
+          RESPONSE=$(curl --silent --show-error --fail-with-body \
+            -H "Content-Type: application/json" \
+            -H "x-auth-token: ${CODEMAGIC_API_TOKEN}" \
+            -d "{\"expiresAt\": ${EXPIRES_AT}}" \
+            -X POST "${ARTIFACT_URL}/public-url")
+
+          PUBLIC_URL=$(echo "${RESPONSE}" | jq -r '.url // empty')
+          if [ -z "${PUBLIC_URL}" ]; then
+            echo "::error::Codemagic did not return a public artifact URL."
+            echo "${RESPONSE}"
+            exit 1
+          fi
+          echo "url=${PUBLIC_URL}" >> "$GITHUB_OUTPUT"
+
+      - name: Download IPA from Codemagic
+        env:
+          PUBLIC_URL: ${{ steps.artifact.outputs.url }}
+        run: |
+          set -euo pipefail
+          curl --fail-with-body --location --retry 3 \
+            "${PUBLIC_URL}" \
             --output VyroTok-unsigned.ipa
           test -s VyroTok-unsigned.ipa
+
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
