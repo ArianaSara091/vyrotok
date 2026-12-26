@@ -53,10 +53,10 @@
 }
 
 .stage {
-  height: calc(100dvh - 4rem);
+  height: calc(100svh - 4rem - env(safe-area-inset-bottom));
 }
 .stage-full {
-  height: 100dvh;
+  height: 100svh;
 }
 
 @keyframes vyro-drift {
