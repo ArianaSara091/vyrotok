@@ -18,6 +18,6 @@ const config: CapacitorConfig = {
     cleartext: false,
     allowNavigation: [new URL(serverUrl).hostname],
   },
-  ios: { contentInset: "automatic", backgroundColor: "#000000" },
+  ios: { contentInset: "never", backgroundColor: "#0c0d10" },
 };
 export default config;
