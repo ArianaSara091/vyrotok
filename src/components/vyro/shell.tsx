@@ -52,7 +52,7 @@ export function Shell({ children, bleed = false }: { children: ReactNode; bleed?
           ))}
           {me ? (
             <Link to="/u/$username" params={{ username: me.username }} className={linkClass(path.startsWith("/u/") || path.startsWith("/settings"))}>
-              <UserRound className="h-5 w-5" />
+              <UserRound className="h-7 w-7" strokeWidth={2.5} />
               Profile
             </Link>
           ) : (
@@ -126,15 +126,15 @@ export function Shell({ children, bleed = false }: { children: ReactNode; bleed?
         )}
       </div>
       {thread ? null : (
-      <nav className={`safe-bottom fixed inset-x-0 bottom-0 z-40 border-t lg:hidden ${paper ? "border-white/10 bg-paper-card text-ink" : "border-line bg-bg"}`}>
-        <div className="flex h-16 translate-y-3 items-center">
+      <nav className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-black text-white lg:hidden">
+        <div className="flex h-20 items-center">
         <MobileItem to="/" label="Home" active={path === "/"} paper={paper}>
-          <Home className="h-5 w-5" />
+          <Home className="h-7 w-7" strokeWidth={2.5} />
         </MobileItem>
         <MobileItem to="/find" label="Friends" active={path.startsWith("/find")} paper={paper}>
-          <Users className="h-5 w-5" />
+          <Users className="h-7 w-7" strokeWidth={2.5} />
         </MobileItem>
-        <Link to="/upload" aria-label="Create" className="grid h-16 flex-1 place-items-center">
+        <Link to="/upload" aria-label="Create" className="grid h-20 flex-1 place-items-center">
           <span className="flex flex-col items-center gap-1">
             <span className="grid h-7 place-items-center">
               <span className="relative grid h-8 w-[3.25rem] place-items-center overflow-hidden rounded-[0.7rem]">
@@ -147,14 +147,14 @@ export function Shell({ children, bleed = false }: { children: ReactNode; bleed?
           </span>
         </Link>
         <MobileItem to="/inbox" label="Inbox" active={path.startsWith("/inbox")} paper={paper} count={badges.messages}>
-          <MessageCircle className="h-5 w-5" />
+          <MessageCircle className="h-7 w-7" strokeWidth={2.5} />
         </MobileItem>
         {me ? (
           <Link
             to="/u/$username"
             params={{ username: me.username }}
             aria-label="Profile"
-            className={`grid h-16 flex-1 place-items-center text-[10px] font-medium ${path.startsWith(`/u/${me.username}`) || path.startsWith("/settings") ? (paper ? "text-ink" : "text-accent") : paper ? "text-ink-soft" : "text-muted"}`}
+            className={`grid h-20 flex-1 place-items-center text-xs font-semibold ${path.startsWith(`/u/${me.username}`) || path.startsWith("/settings") ? (paper ? "text-ink" : "text-accent") : paper ? "text-ink-soft" : "text-muted"}`}
           >
             <span className="flex flex-col items-center gap-1">
               <span className="grid h-7 place-items-center"><UserRound className="h-5 w-5" /></span>
@@ -243,7 +243,7 @@ function MobileItem({
   const className = `relative grid h-16 flex-1 place-items-center text-[10px] font-medium transition active:scale-95 ${active ? (paper ? "text-ink" : "text-accent") : paper ? "text-ink-soft" : "text-muted"}`;
   const body = (
     <span className="flex flex-col items-center gap-1">
-      <span className="relative grid h-7 place-items-center">
+      <span className="relative grid h-8 place-items-center">
         {children}
         {count > 0 ? (
           <span className="absolute -right-4 -top-3 z-10 flex h-6 min-w-6 items-center justify-center rounded-full bg-[#ff2d55] px-1.5 text-[13px] font-bold leading-none text-white">
@@ -252,7 +252,7 @@ function MobileItem({
         ) : null}
         {dot && count <= 0 ? <Dot /> : null}
       </span>
-      <span className="h-3 leading-3">{label}</span>
+      <span className="leading-4">{label}</span>
     </span>
   );
   if (to === "/") return <Link to="/" aria-label={label} className={className}>{body}</Link>;
