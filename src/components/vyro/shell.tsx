@@ -126,7 +126,7 @@ export function Shell({ children, bleed = false }: { children: ReactNode; bleed?
         )}
       </div>
       {thread ? null : (
-      <nav className="safe-bottom fixed inset-x-0 bottom-0 z-40 bg-black text-white lg:hidden">
+      <nav className="fixed inset-x-0 bottom-0 z-40 bg-black text-white lg:hidden">
         <div className="flex h-16 items-center">
         <MobileItem to="/" label="Home" active={path === "/"} paper={paper}>
           <Home className="h-7 w-7" strokeWidth={2.5} />
