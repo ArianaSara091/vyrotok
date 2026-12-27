@@ -126,7 +126,7 @@ export function Shell({ children, bleed = false }: { children: ReactNode; bleed?
         )}
       </div>
       {thread ? null : (
-      <nav className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-black text-white lg:hidden">
+      <nav className="safe-bottom fixed inset-x-0 bottom-0 z-40 bg-black text-white lg:hidden">
         <div className="flex h-16 items-center">
         <MobileItem to="/" label="Home" active={path === "/"} paper={paper}>
           <Home className="h-7 w-7" strokeWidth={2.5} />
@@ -240,7 +240,7 @@ function MobileItem({
   count?: number;
   paper?: boolean;
 }) {
-  const className = `relative grid h-16 flex-1 place-items-center text-[10px] font-medium transition active:scale-95 ${active ? (paper ? "text-ink" : "text-accent") : paper ? "text-ink-soft" : "text-muted"}`;
+  const className = `relative grid h-16 flex-1 place-items-center text-xs font-semibold transition active:scale-95 ${active ? "text-white" : "text-white/75"}`;
   const body = (
     <span className="flex flex-col items-center gap-1">
       <span className="relative grid h-8 place-items-center">
