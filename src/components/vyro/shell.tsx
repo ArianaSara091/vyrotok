@@ -101,7 +101,7 @@ export function Shell({ children, bleed = false }: { children: ReactNode; bleed?
           </p>
         ) : null}
         {bleed ? (
-          <div className={thread ? "stage stage-full" : "stage"}>{children}</div>
+          <div className={thread ? "stage stage-full" : path === "/" ? "stage stage-home" : "stage"}>{children}</div>
         ) : paper ? (
           <div className="min-h-dvh bg-paper pb-20 text-ink">{children}</div>
         ) : (
