@@ -154,15 +154,15 @@ export function Shell({ children, bleed = false }: { children: ReactNode; bleed?
             to="/u/$username"
             params={{ username: me.username }}
             aria-label="Profile"
-            className={`grid h-20 flex-1 place-items-center text-xs font-semibold ${path.startsWith(`/u/${me.username}`) || path.startsWith("/settings") ? (paper ? "text-ink" : "text-accent") : paper ? "text-ink-soft" : "text-muted"}`}
+            className={`grid h-20 flex-1 place-items-center text-xs font-semibold ${path.startsWith(`/u/${me.username}`) || path.startsWith("/settings") ? "text-white" : "text-white/75"}`}
           >
             <span className="flex flex-col items-center gap-1">
-              <span className="grid h-7 place-items-center"><UserRound className="h-5 w-5" /></span>
+              <span className="grid h-8 place-items-center"><UserRound className="h-7 w-7" strokeWidth={2.5} /></span>
               <span className="h-3 leading-3">Profile</span>
             </span>
           </Link>
         ) : (
-          <Link to={authPending ? "/" : "/login"} aria-label="Profile" className={`grid h-16 flex-1 place-items-center text-[10px] font-medium ${paper ? "text-ink-soft" : "text-muted"}`}>
+          <Link to={authPending ? "/" : "/login"} aria-label="Profile" className="grid h-20 flex-1 place-items-center text-xs font-semibold text-white/75">
             <span className="flex flex-col items-center gap-1">
               <span className="grid h-7 place-items-center"><UserRound className="h-5 w-5" /></span>
               <span className="h-3 leading-3">Profile</span>
