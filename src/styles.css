@@ -59,6 +59,12 @@
   height: 100svh;
 }
 
+/* Home feed: compensate for the extra top inset in the iOS WebView. */
+.stage-home {
+  height: calc(100svh - 4rem - env(safe-area-inset-bottom) + 10rem);
+  margin-top: -10rem;
+}
+
 @keyframes vyro-drift {
   from { transform: scale(1); }
   to { transform: scale(1.08); }
