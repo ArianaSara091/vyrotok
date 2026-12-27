@@ -102,7 +102,7 @@ function ProfilePage() {
   return (
     <Shell>
       <div className="mx-auto w-full max-w-lg">
-        <div className="relative h-36 overflow-hidden">
+        <div className="relative h-20 overflow-hidden">
           {profile.bannerUrl ? (
             <img src={profile.bannerUrl} alt="" className="banner-drift absolute inset-0 h-full w-full origin-center object-cover" />
           ) : (
@@ -168,7 +168,7 @@ function ProfilePage() {
           </div>
           <div className="relative shrink-0">
             <span className="block rounded-full ring-2 ring-paper">
-              <Avatar name={profile.displayName} url={profile.avatarUrl} size="xl" />
+              <Avatar name={profile.displayName} url={profile.avatarUrl} size="lg" />
             </span>
             {profile.isMe ? (
               <Link to="/settings" aria-label="Add photo" className="absolute -bottom-1 -right-1 grid h-7 w-7 place-items-center rounded-full bg-sky-500 text-white">
