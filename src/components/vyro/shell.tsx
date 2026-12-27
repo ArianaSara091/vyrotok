@@ -127,14 +127,14 @@ export function Shell({ children, bleed = false }: { children: ReactNode; bleed?
       </div>
       {thread ? null : (
       <nav className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-black text-white lg:hidden">
-        <div className="flex h-20 items-center">
+        <div className="flex h-16 items-center">
         <MobileItem to="/" label="Home" active={path === "/"} paper={paper}>
           <Home className="h-7 w-7" strokeWidth={2.5} />
         </MobileItem>
         <MobileItem to="/find" label="Friends" active={path.startsWith("/find")} paper={paper}>
           <Users className="h-7 w-7" strokeWidth={2.5} />
         </MobileItem>
-        <Link to="/upload" aria-label="Create" className="grid h-20 flex-1 place-items-center">
+        <Link to="/upload" aria-label="Create" className="grid h-16 flex-1 place-items-center">
           <span className="flex flex-col items-center gap-1">
             <span className="grid h-7 place-items-center">
               <span className="relative grid h-8 w-[3.25rem] place-items-center overflow-hidden rounded-[0.7rem]">
@@ -154,7 +154,7 @@ export function Shell({ children, bleed = false }: { children: ReactNode; bleed?
             to="/u/$username"
             params={{ username: me.username }}
             aria-label="Profile"
-            className={`grid h-20 flex-1 place-items-center text-xs font-semibold ${path.startsWith(`/u/${me.username}`) || path.startsWith("/settings") ? "text-white" : "text-white/75"}`}
+            className={`grid h-16 flex-1 place-items-center text-xs font-semibold ${path.startsWith(`/u/${me.username}`) || path.startsWith("/settings") ? "text-white" : "text-white/75"}`}
           >
             <span className="flex flex-col items-center gap-1">
               <span className="grid h-8 place-items-center"><UserRound className="h-7 w-7" strokeWidth={2.5} /></span>
@@ -162,7 +162,7 @@ export function Shell({ children, bleed = false }: { children: ReactNode; bleed?
             </span>
           </Link>
         ) : (
-          <Link to={authPending ? "/" : "/login"} aria-label="Profile" className="grid h-20 flex-1 place-items-center text-xs font-semibold text-white/75">
+          <Link to={authPending ? "/" : "/login"} aria-label="Profile" className="grid h-16 flex-1 place-items-center text-xs font-semibold text-white/75">
             <span className="flex flex-col items-center gap-1">
               <span className="grid h-7 place-items-center"><UserRound className="h-5 w-5" /></span>
               <span className="h-3 leading-3">Profile</span>
